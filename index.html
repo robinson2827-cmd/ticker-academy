@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A gamified learning hub prototype that teaches market literacy through four courses: how markets work, money and inflation, reading companies, and risk and portfolios. Learners read short modules, take quizzes, play interactive labs, and practise on real stock charts: spotting trends, marking support and resistance, finding moving-average crossovers and measuring drawdowns. They earn XP, levels, streaks and badges. Styled like a steel and black trading control room with red accents; similar to Duolingo or Khan Academy for finance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22282d);--card:light-dark(#ffffff,#1d2226);--ink:light-dark(#0b0d0f,#f1f3f5);--mute:light-dark(#47525c,#a9b3bc);--line:light-dark(#aeb8c1,#38414a);--red:#e8251a;--redink:light-dark(#c41b11,#ff6b61);--slab:#0b0d0f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -183,6 +183,27 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 tr.me td{background:var(--panel);font-weight:700}
 .rank{font:800 20px "Inter Tight",sans-serif}
 
+.lc{--lf:"Lilita One","Inter Tight",sans-serif;--lk:#1a1033;background:#efe7ff;color:var(--lk);border-radius:16px;padding:clamp(10px,2vw,18px)}
+.lc .ban{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);margin:0 0 12px}
+.lc .ban>div{background:#ff8cc6;border-radius:14px;padding:6px clamp(12px,3vw,26px) 8px;text-align:center}
+.lc .ban b{display:block;font:400 clamp(28px,5vw,46px)/1.05 var(--lf);color:#fff;-webkit-text-stroke:3px var(--lk);paint-order:stroke fill}
+.lc .ban span{font-weight:600;font-size:15px}
+.lc .ban svg{width:clamp(28px,5vw,48px);height:auto;flex:none}
+.lcw{overflow-x:auto;border-radius:12px}
+.lcb{position:relative;min-width:620px;container-type:inline-size;border:3px solid var(--lk);border-radius:12px;overflow:hidden;background:#fff}
+.lcb svg{display:block;width:100%;height:auto}
+.lcb text{fill:#3b2f55;font:600 12px Inter,sans-serif}
+.blank{position:absolute;display:flex;align-items:center;border:3px solid;border-radius:10px;background:#fff;padding:0 .4em 0 1.5em;font:400 clamp(11px,1.95cqw,20px)/1 var(--lf);color:var(--lk);text-align:left;white-space:nowrap;min-height:0;transition:transform .12s}
+.blank i{position:absolute;left:-.75em;top:50%;transform:translateY(-62%);width:1.6em;height:1.6em;border-radius:50%;color:#fff;display:grid;place-items:center;font-style:normal;border:2px solid #fff}
+.blank:hover:not(.ok){transform:scale(1.04)}
+.blank.ok::after{content:"\2713";margin-left:auto;color:#15803d}
+.lcb.pick .blank:not(.ok){border-style:dashed;box-shadow:0 0 0 4px rgb(255 255 255/.85),0 0 0 7px #ff8cc6}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px;padding:10px;border:3px dashed #a98be8;border-radius:14px;background:#f7f2ff}
+.bslot{min-height:54px;border:2px dashed #a98be8;border-radius:10px;display:grid}
+.tile{border:0;border-radius:8px;font:400 clamp(17px,2.2vw,21px)/1.1 var(--lf);color:var(--lk);padding:8px 10px;min-height:50px;box-shadow:0 3px 0 rgb(0 0 0/.28);cursor:grab;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{outline:3px solid var(--lk);outline-offset:2px;transform:translateY(-3px)}
+.lc .tip{font-size:14px;margin:10px 0 0;color:#3b2f55}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--slab);color:#fff;border-radius:12px;padding:12px 18px;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1);font-weight:600;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgb(0 0 0/.3)}
 .toast.on{transform:translate(-50%,0)}
 .toast b{color:#ff6b61}
@@ -298,7 +319,7 @@ const B=[
  {id:'div',n:'Diversifier',d:'Finish the portfolio lab',m:'60/40'},
  {id:'daily',n:'Daily habit',d:'Answer a daily challenge',m:'D'},
  {id:'streak',n:'On a roll',d:'Learn three days in a row',m:'3d'},
- {id:'charts',n:'Chart reader',d:'Finish all eight chart exercises',m:'8'},
+ {id:'charts',n:'Chart reader',d:'Finish all nine chart exercises',m:'9'},
  {id:'grad',n:'Graduate',d:'Complete all four courses',m:'4/4'}
 ];
 const LABB={markets:'eq',money:'comp',reading:'desk',risk:'div'};
@@ -364,7 +385,7 @@ function hub(){
    <div class="mini"><span>Streak <b>${st} ${st===1?'day':'days'}</b></span><span>Badges <b>${S.badges.length} of ${B.length}</b></span><span>Courses done <b>${C.filter(courseDone).length} of 4</b></span></div>
   </div>
   <div class="strips"><h2>Four courses, one path to market fluency</h2>
-   ${C.map(c=>{const pc=Math.round(cprog(c)*100),mins=c.mods.reduce((a,m)=>a+m.min,0)+30;return `<a class="strip" href="#${c.id}"><span class="ico">${ICON[c.id]}</span><div><small>${c.tag}</small><b>${c.name}</b><small>3 modules, a lab and 2 chart exercises · about ${mins} min</small><div class="bar"><i data-w="${pc}"></i></div></div><span class="pct">${pc}%</span></a>`}).join('')}
+   ${C.map(c=>{const pc=Math.round(cprog(c)*100),mins=c.mods.reduce((a,m)=>a+m.min,0)+15+c.ex.length*8;return `<a class="strip" href="#${c.id}"><span class="ico">${ICON[c.id]}</span><div><small>${c.tag}</small><b>${c.name}</b><small>3 modules, a lab and ${c.ex.length} chart exercises · about ${mins} min</small><div class="bar"><i data-w="${pc}"></i></div></div><span class="pct">${pc}%</span></a>`}).join('')}
   </div></div></section>
   <div class="tape" aria-hidden="true"><div>${[['Spread','$0.10','bid 49.95 / ask 50.05'],['Rule of 72','9 yrs','to double at 8%'],['Real return','\u22122%','4% savings, 6% inflation'],['P/E','20\u00d7','$40 price, $2 EPS'],['Drawdown','\u221225%','$120k to $90k'],['Equation','A = L + E','always balances'],['Gross margin','40%','$200M revenue, $120M COGS']].map(t=>`<span><b>${t[0]}</b> <em>${t[1]}</em> ${t[2]}</span>`).join('').repeat(2)}</div></div>
   <section class="band two"><div class="wrap">
@@ -387,7 +408,7 @@ function course(c){
    <h3>Check your understanding</h3><p class="k">Pass with 2 of 3 for 100 XP. A perfect score adds 50.</p>
    <div id="quiz">${m.quiz.map((q,qi)=>`<fieldset><legend>${qi+1}. ${q.q}</legend>${q.o.map((o,oi)=>`<button class="opt" data-act="ans" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}</div>
    <div class="qres" id="qres"></div>`}
- else if(sel>c.mods.length){const k=sel-c.mods.length-1,e=c.ex[k];body=`<p class="k">Chart exercise ${k+1} of ${c.ex.length} · real market data</p><h2>${e.t}</h2><p>${e.brief}</p><div class="challenge${exd(c,k)?' done':''}" id="chal"><b>Challenge</b><span>${e.goal}</span><span class="state">${exd(c,k)?'Complete':'+100 XP'}</span></div><div id="exroot"></div>`}
+ else if(sel>c.mods.length){const k=sel-c.mods.length-1,e=c.ex[k];body=`<p class="k">Chart exercise ${k+1} of ${c.ex.length} · ${e.il?'illustrative chart':'real market data'}</p><h2>${e.t}</h2><p>${e.brief}</p><div class="challenge${exd(c,k)?' done':''}" id="chal"><b>Challenge</b><span>${e.goal}</span><span class="state">${exd(c,k)?'Complete':'+100 XP'}</span></div><div id="exroot"></div>`}
  else body=`<p class="k">Lab · interactive</p><h2>${c.lab.t}</h2><p>${c.lab.brief}</p>
    <div class="challenge${S.labs[c.id]?' done':''}" id="chal"><b>Challenge</b><span>${c.lab.goal}</span><span class="state">${S.labs[c.id]?'Complete':'+150 XP'}</span></div><div id="labroot"></div>`;
  return `<section class="band chead"><div class="wrap"><a class="back" href="#hub">All courses</a>
@@ -673,6 +694,52 @@ const EX={
   else msg.textContent=`That fall was ${(dd*100).toFixed(1)}%. The real crash was deeper: find the highest close before it and the lowest close after it.`;ch.draw()}});
  $('#xreset').onclick=()=>{p=t=null;Object.assign(ch.o,{marks:[],segs:[],hl:[]});$('#xmsg').textContent='Click the peak first.';ch.draw()};
 },
+'markets-2'(el,done){
+ const W=[{id:'lh',t:'Lower High',bg:'#f7a27b'},{id:'hh',t:'Higher High',bg:'#f8d36a'},{id:'hl',t:'Higher Low',bg:'#a6e08a'},{id:'up',t:'Uptrend',bg:'#b38cf2'},{id:'ll',t:'Lower Low',bg:'#f48fb9'},{id:'dn',t:'Downtrend',bg:'#9d7bf0'}];
+ const X=i=>14+i*900/159,Y=v=>12+(1300-v)/180*416;
+ const SL=[{n:1,a:'hh',c:'#e83e8c',x:60,y:18,f:[230,38],to:[273,36],why:'the top of the first climb, above every earlier peak'},
+  {n:2,a:'hl',c:'#2563eb',x:180,y:300,f:[195,300],to:[167,287],why:'a pullback that stopped above the previous low'},
+  {n:3,a:'lh',c:'#7e22ce',x:420,y:60,f:[440,100],to:[413,121],why:'a rally that failed below the higher high, the first warning'},
+  {n:4,a:'ll',c:'#e11d48',x:440,y:380,f:[610,400],to:[635,397],why:'the bottom of the fall, below every earlier low'},
+  {n:5,a:'dn',c:'#ea580c',x:650,y:140,f:[685,180],to:[568,289],why:'lower highs and lower lows in a row'},
+  {n:6,a:'up',c:'#15803d',x:720,y:360,f:[765,360],to:[758,304],why:'price climbing again in a staircase of higher highs and higher lows'}];
+ const K=[[0,1142],[18,1214],[26,1190],[48,1286],[58,1228],[69,1244],[84,1196],[94,1206],[112,1138],[124,1182],[131,1172],[159,1280]],pin={26:['l',1186],48:['h',1290],69:['h',1250],112:['l',1134]};
+ const r=rng(7),cl=[];for(let i=0;i<160;i++){let j=0;while(K[j+1][0]<i)j++;const[a,va]=K[j],[b,vb]=K[j+1];cl.push(K.some(k=>k[0]===i)?K.find(k=>k[0]===i)[1]:va+(vb-va)*(i-a)/(b-a)+(r()-.5)*6)}
+ let g=`<defs>${[...SL.map(s=>s.c),'#16a34a','#dc2626'].map((c,k)=>`<marker id="lcm${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
+  <rect width="345" height="440" fill="#dcfce7"/><rect x="345" width="295" height="440" fill="#ffe0e3"/><rect x="640" width="285" height="440" fill="#dbeafe"/><line x1="925" x2="925" y1="0" y2="440" stroke="#1a1033" stroke-width="2"/>`;
+ for(let v=1120;v<=1300;v+=20)g+=`<line x1="925" x2="933" y1="${Y(v)}" y2="${Y(v)}" stroke="#1a1033" stroke-width="2"/><text x="938" y="${Y(v)+4}">${v.toLocaleString('en-US')}</text>`;
+ for(let i=0;i<160;i++){const o=i?cl[i-1]:cl[0]-3,c=cl[i];let h=Math.max(o,c)+r()*3,l=Math.min(o,c)-r()*3;if(pin[i])pin[i][0]==='h'?h=pin[i][1]:l=pin[i][1];const up=c>=o,col=up?'#16a34a':'#dc2626',x=X(i);
+  g+=`<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-1.8}" y="${Y(Math.max(o,c))}" width="3.6" height="${Math.max(1,Y(Math.min(o,c))-Y(Math.max(o,c)))}" fill="${col}"/>`}
+ [[14,409,300,152,6],[420,135,625,370,7],[655,392,890,175,6]].forEach(([a,b,c,d,m])=>g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${m===7?'#dc2626':'#16a34a'}" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#lcm${m})"/>`);
+ [[48,1290,0],[26,1186,1],[69,1250,2],[112,1134,3]].forEach(([i,v,k])=>g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="11" fill="none" stroke="${SL[k].c}" stroke-width="3"/>`);
+ SL.forEach((s,k)=>g+=`<line x1="${s.f[0]}" y1="${s.f[1]}" x2="${s.to[0]}" y2="${s.to[1]}" stroke="${s.c}" stroke-width="3" marker-end="url(#lcm${k})"/>`);
+ const star='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe14d" stroke="#1a1033" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+ el.innerHTML=`<div class="lc"><div class="ban">${star}<div><b>Label the chart</b><span>Use the words in the word bank to fill in the 6 blanks.</span></div>${star}</div>
+  <div class="lcw"><div class="lcb" id="lcb"><svg viewBox="0 0 1000 440" role="img" aria-label="Illustrative candlestick chart: an uptrend, then a downtrend, then a new uptrend, with six numbered blanks">${g}</svg>
+  ${SL.map((s,k)=>`<button class="blank" data-k="${k}" style="left:${s.x/10}%;top:${s.y/4.4}%;width:19%;height:${40/4.4}%;border-color:${s.c}"></button>`).join('')}</div></div>
+  <div class="bank" role="group" aria-label="Word bank">${W.map(w=>`<div class="bslot" data-slot="${w.id}"></div>`).join('')}</div>
+  <p class="tip">Tap a word, then tap its blank. On a computer you can also drag. Tap a filled blank to send its word back.</p></div>
+  <div class="qres" style="margin-top:14px"><button class="btn" id="lcchk" disabled>Check my answers</button><button class="btn ghost" id="lcrst">Start over</button><span id="lcmsg"></span></div>
+  <p class="why" id="lcwhy" hidden></p>${note('Illustrative chart in the style of a classroom worksheet, not real prices.')}`;
+ let place={},ok={},sel=null;const lcb=$('#lcb');
+ const paint=()=>{const used=Object.values(place);
+  el.querySelectorAll('.bslot').forEach(d=>{const w=W.find(x=>x.id===d.dataset.slot);d.innerHTML=used.includes(w.id)?'':`<button class="tile" draggable="true" data-w="${w.id}" aria-pressed="${sel===w.id}" style="background:${w.bg}">${w.t}</button>`});
+  el.querySelectorAll('.blank').forEach(b=>{const k=+b.dataset.k,s=SL[k],w=W.find(x=>x.id===place[k]);b.innerHTML=`<i style="background:${s.c}">${s.n}</i><span>${w?w.t:''}</span>`;b.style.background=w?w.bg:'#fff';b.classList.toggle('ok',!!ok[k]);b.disabled=!!ok[k];b.setAttribute('aria-label',`Blank ${s.n}: ${w?w.t:'empty'}`)});
+  lcb.classList.toggle('pick',!!sel);$('#lcchk').disabled=Object.keys(place).length<6||Object.keys(ok).length===6};
+ const put=(k,id)=>{if(ok[k]||!id)return;for(const j in place)if(place[j]===id)delete place[j];place[k]=id;sel=null;paint()};
+ el.addEventListener('click',e=>{const t=e.target.closest('.tile'),b=e.target.closest('.blank');
+  if(t){sel=sel===t.dataset.w?null:t.dataset.w;paint()}
+  else if(b){const k=+b.dataset.k;if(ok[k])return;if(sel)put(k,sel);else if(place[k]){delete place[k];paint()}}});
+ el.addEventListener('dragstart',e=>{const t=e.target.closest('.tile');if(t){sel=t.dataset.w;e.dataTransfer.setData('text/plain',sel);lcb.classList.add('pick')}});
+ el.addEventListener('dragover',e=>{if(e.target.closest('.blank'))e.preventDefault()});
+ el.addEventListener('drop',e=>{const b=e.target.closest('.blank');if(b){e.preventDefault();put(+b.dataset.k,e.dataTransfer.getData('text/plain')||sel)}});
+ el.addEventListener('dragend',()=>{sel=null;paint()});
+ $('#lcchk').onclick=()=>{let n=0;SL.forEach((s,k)=>{if(place[k]===s.a){ok[k]=true;n++}else delete place[k]});paint();const w=$('#lcwhy');
+  if(n===6){$('#lcmsg').innerHTML='<b>6/6 · chart labelled</b>';w.hidden=false;w.textContent='Correct. '+SL.map(s=>`${s.n} ${W.find(x=>x.id===s.a).t}: ${s.why}.`).join(' ')+' A trend holds until its staircase breaks: the first lower high warns, the first lower low confirms.';done()}
+  else{$('#lcmsg').innerHTML=`<b>${n}/6 correct</b>`;w.hidden=false;w.textContent='Correct labels stay locked in; the others went back to the word bank. Hint: highs sit at the tops of turns, lows at the bottoms, and trends describe the whole move.'}};
+ $('#lcrst').onclick=()=>{if(Object.keys(ok).length===6)return;place={};ok={};sel=null;$('#lcmsg').textContent='';$('#lcwhy').hidden=true;paint()};
+ paint();
+},
 'risk-1'(el,done){
  const A=MD.aapl,[i0,i1]=span(A.d,'2016-06-27','2017-02-16');let a=null;
  el.innerHTML=`<div class="xc"></div>${checks(['Rising line under at least 20 trading days','No more than 3 lows break more than 1.5% below it','Price touches it at least 4 times (within 1.5%)'])}<p class="note" id="xmsg">Click a first swing low.</p><button class="btn ghost" id="xreset">Start over</button>${note(SRC)}`;
@@ -688,7 +755,8 @@ const EX={
 }};
 const EXT={
  markets:[{t:'Spot the trend',brief:'Three real windows of Apple\u2019s daily price. Read the candles: is the stock climbing, falling or going nowhere? Hover any candle for its open, high, low and close.',goal:'Call the trend correctly in at least 2 of 3 rounds.'},
-  {t:'Volume tells the story',brief:'Apple, January to March 2016. The bars under the chart show how many shares changed hands each day.',goal:'Click the day with the biggest volume spike, then see what happened to the price.'}],
+  {t:'Volume tells the story',brief:'Apple, January to March 2016. The bars under the chart show how many shares changed hands each day.',goal:'Click the day with the biggest volume spike, then see what happened to the price.'},
+  {t:'Label the chart',il:true,brief:'A classroom worksheet on trend structure: an uptrend, a downtrend, then a new uptrend. Match each word in the word bank to its numbered blank.',goal:'Fill all 6 blanks correctly.'}],
  money:[{t:'Inflation versus the index',brief:'The S&P 500 from 1960 to 1985, with the 10-year Treasury yield in red on the right axis. The shaded years are the long stretch of high inflation and rising rates.',goal:'Answer all three questions. Switch between dollars of the time and today\u2019s money to find out.'},
   {t:'Doubling time on a real chart',brief:'The S&P 500 since 1950. Click any month to see how long the index took to double from there.',goal:'Find a start that doubled within 5 years, then switch to today\u2019s money and find one that took 20 years or more.'}],
  reading:[{t:'Mark support and resistance',brief:'Apple, March to June 2015, when the stock went sideways. Support is the floor where buyers kept stepping in; resistance is the ceiling where sellers did.',goal:'Click the chart to place support and resistance within 1.5% of the real levels.'},
@@ -705,7 +773,7 @@ function render(){
  const m=$('#main');m.innerHTML=`<div class="view">${c?course(c):route==='cohort'?cohort():hub()}</div>`;
  const sl=c?Math.min(S.sel[c.id]??0,c.mods.length+c.ex.length):0;
  if(c&&sl===c.mods.length)LABS[c.id]($('#labroot'),()=>labDone(c));
- if(c&&sl>c.mods.length){const k=sl-c.mods.length-1;if(MD)EX[c.id+'-'+k]($('#exroot'),()=>exDone(c,k));else $('#exroot').textContent='Market data did not load. Reload the page to try again.'}
+ if(c&&sl>c.mods.length){const k=sl-c.mods.length-1;if(MD||c.ex[k].il)EX[c.id+'-'+k]($('#exroot'),()=>exDone(c,k));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');$$('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}));
  chrome();
 }
